@@ -3,10 +3,7 @@ package br.ifba.edu.aval1.prototype;
 import java.util.HashMap;
 import java.util.Map;
 
-import br.ifba.edu.aval.model.BoletimProva;
-import br.ifba.edu.aval.model.Dificuldade;
-import br.ifba.edu.aval.model.Idade;
-import br.ifba.edu.aval.model.Sexo;
+import br.ifba.edu.aval.model.*;
 import br.ifba.edu.aval3.state.Boletim;
 
 
@@ -28,20 +25,17 @@ public class BoletimProvaFactory {
 	}
 	
 	public void register(Sexo sexo, Idade idade, Dificuldade dificuldade, ListaPassagens listas) {
-		String categoria = this.categoria(sexo, idade, dificuldade);
-		this.listas.put(categoria, listas);
-	}
-	
-	private String categoria(Sexo sexo, Idade idade, Dificuldade dificuldade) {
-		return sexo.toString() + idade.toString() + dificuldade.toString();
+		Categoria categoria = new Categoria(sexo, idade, dificuldade);
+		this.listas.put(categoria.toString(), listas);
 	}
 	
 	public Boletim getBoletim(String numeroCBO, Sexo sexo, Idade idade, Dificuldade dificuldade, Long minutoPartida) {
-		String categoria = this.categoria(sexo, idade, dificuldade);
-		ListaPassagens lista = this.listas.get(categoria);
+		Categoria categoria = new Categoria(sexo, idade, dificuldade);
+		ListaPassagens lista = this.listas.get(categoria.toString());
+
 		if(lista == null)
 			return null;
-		return new BoletimProva(numeroCBO, minutoPartida, (ListaPassagens)lista.clone());		
+		return new BoletimProva(numeroCBO, minutoPartida, (ListaPassagens)lista.clone(), categoria);
 	}
 	
 	

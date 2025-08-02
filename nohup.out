@@ -159,3 +159,4 @@ com.intellij.openapi.diagnostic.RuntimeExceptionWithAttachments: java.lang.Throw
 	at java.desktop/java.awt.EventDispatchThread.run(EventDispatchThread.java:92)
 Caused by: java.lang.Throwable
 	... 140 more
+2025-08-02 17:11:49,484 [19007158]   WARN - #c.i.u.a.JBAnimator - Animator is already disposed

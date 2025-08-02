@@ -16,19 +16,26 @@ public class BoletimProva implements FaseBoletim, Boletim {
 	public Long minutoPartidaPrevisto;
 	public Long minutoPartidaEfetivo;
 
+	private Duration TempoDeProvaPosApuracao;
+	private final Categoria categoria;
 	private FaseProva faseProva;
 	
-	public BoletimProva(String cboNumero, Long minutoPartidaPrevisto, ListaPassagens passagens) {
+	public BoletimProva(String cboNumero, Long minutoPartidaPrevisto, ListaPassagens passagens, Categoria categoria) {
 		super();
 		this.cboNumero = cboNumero;
 		this.passagens = passagens;
 		this.minutoPartidaEfetivo = this.minutoPartidaPrevisto = minutoPartidaPrevisto;
+		this.categoria = categoria;
 		this.faseProva = PreProva.instance();
 	}
 	
 
 	public List<Integer> getOrdemPrismas() {
 		return this.passagens.getOrdemPassagem();
+	}
+
+	public Categoria getCategoria() {
+		return this.categoria;
 	}
 	
 	public String cboNumero() {
@@ -42,6 +49,10 @@ public class BoletimProva implements FaseBoletim, Boletim {
 	
 	public Duration getTempo(Integer prismaID) {
 		return this.passagens.getTempo(prismaID);
+	}
+
+	public Duration getTempoDeProvaPosApuracao() {
+		return TempoDeProvaPosApuracao;
 	}
 	
 	public void registrar(Integer prismaID, Duration tempo) throws AtividadeNaoPermitidaException {

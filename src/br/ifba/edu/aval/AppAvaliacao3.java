@@ -5,6 +5,7 @@ import java.time.Duration;
 import br.ifba.edu.aval.exception.AtividadeNaoPermitidaException;
 import br.ifba.edu.aval.exception.DNFException;
 import br.ifba.edu.aval.model.Apurador;
+import br.ifba.edu.aval3.chain.RegraApuracao;
 import br.ifba.edu.aval3.state.Boletim;
 
 public class AppAvaliacao3 extends AppAvaliacaoBase{
@@ -12,7 +13,7 @@ public class AppAvaliacao3 extends AppAvaliacaoBase{
 	private Apurador apurador;
 	
 	public AppAvaliacao3() {
-		this.apurador = new Apurador(Duration.ofMinutes(120));
+		this.apurador = new Apurador(Duration.ofMinutes(120), null);
 	}
 	
 	public void aval() {

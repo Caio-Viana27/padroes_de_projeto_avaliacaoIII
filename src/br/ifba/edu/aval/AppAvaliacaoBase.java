@@ -17,7 +17,7 @@ import br.ifba.edu.aval3.state.Boletim;
 
 public abstract class AppAvaliacaoBase {
 	
-	protected Boletim atleta1; 
+	protected Boletim atleta1;
 	protected Boletim atleta2;
 	protected Boletim atleta3;
 	protected Boletim atleta4;
