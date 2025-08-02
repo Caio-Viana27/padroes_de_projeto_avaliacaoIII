@@ -1,0 +1,11 @@
+[0.155s][warning][cds] Archived non-system classes are disabled because the java.system.class.loader property is specified (value = "com.intellij.util.lang.PathClassLoader"). To use archived non-system classes, this property must not be set
+2025-08-02 11:55:18,486 [  16160]   WARN - #c.i.o.e.c.i.EditorColorsManagerImpl - Skipping '_@user_One Dark Italic' because its parent scheme 'One Dark Italic' is missing.
+2025-08-02 11:55:18,486 [  16160]   WARN - #c.i.o.e.c.i.EditorColorsManagerImpl - Skipping '_@user_One Dark Vivid Italic' because its parent scheme 'One Dark Vivid Italic' is missing.
+2025-08-02 11:55:18,794 [  16468]   WARN - #c.i.c.ComponentStoreImpl - Scheme file "CSS.xml" is not loaded because defines duplicated name "CSS"
+2025-08-02 11:55:19,239 [  16913]   WARN - #c.i.i.s.p.i.BundledSharedIndexProvider - Bundled shared index is not found at: /snap/intellij-idea-community/623/jdk-shared-indexes
+2025-08-02 11:55:34,045 [  31719]   WARN - #c.i.o.v.n.p.PersistentFSImpl - Can't find root[#10873] in persistence
+2025-08-02 11:55:34,385 [  32059]   WARN - #c.i.s.c.i.StationSocketConnectionLoop - Discovery connection failed with NoSuchFileException (/run/user/1000/jb.station.sock)
+2025-08-02 11:55:39,925 [  37599]   WARN - #c.i.o.f.i.EditorComposite - Cannot focus editor (splitters=com.intellij.openapi.fileEditor.impl.EditorsSplitters[,434,0,802x661,layout=java.awt.BorderLayout,alignmentX=0.0,alignmentY=0.0,border=,flags=9,maximumSize=,minimumSize=,preferredSize=], composite=EditorComposite(identityHashCode=1919484770, file=file:///home/caioviana/Projects/padroes_de_projeto_avaliacaoIII/README.md), reason=preferredFocusedComponent is null)
+2025-08-02 11:55:40,174 [  37848]   WARN - #c.i.u.j.JBCefAppArmorUtils - Unprivileged user namespaces check failed: unshare: write failed /proc/self/uid_map: Operation not permitted
+
+2025-08-02 11:55:43,101 [  40775]   WARN - #c.i.o.a.i.ActionUpdater - 1334 ms to call on BGT DefaultActionGroup#children@ToolwindowTitle (DefaultActionGroup)
