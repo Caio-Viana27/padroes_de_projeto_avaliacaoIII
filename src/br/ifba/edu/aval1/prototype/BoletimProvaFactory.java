@@ -7,6 +7,7 @@ import br.ifba.edu.aval.model.BoletimProva;
 import br.ifba.edu.aval.model.Dificuldade;
 import br.ifba.edu.aval.model.Idade;
 import br.ifba.edu.aval.model.Sexo;
+import br.ifba.edu.aval3.state.Boletim;
 
 
 //Não é um FM mas sim um Prototype Manager
@@ -35,7 +36,7 @@ public class BoletimProvaFactory {
 		return sexo.toString() + idade.toString() + dificuldade.toString();
 	}
 	
-	public BoletimProva getBoletim(String numeroCBO, Sexo sexo, Idade idade, Dificuldade dificuldade, Long minutoPartida) {
+	public Boletim getBoletim(String numeroCBO, Sexo sexo, Idade idade, Dificuldade dificuldade, Long minutoPartida) {
 		String categoria = this.categoria(sexo, idade, dificuldade);
 		ListaPassagens lista = this.listas.get(categoria);
 		if(lista == null)

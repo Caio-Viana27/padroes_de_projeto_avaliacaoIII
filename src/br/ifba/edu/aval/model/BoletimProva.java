@@ -5,28 +5,25 @@ import java.util.List;
 
 import br.ifba.edu.aval.exception.AtividadeNaoPermitidaException;
 import br.ifba.edu.aval1.prototype.ListaPassagens;
+import br.ifba.edu.aval3.state.Boletim;
+import br.ifba.edu.aval3.state.FaseBoletim;
+import br.ifba.edu.aval3.state.FaseProva;
+import br.ifba.edu.aval3.state.PreProva;
 
-public class BoletimProva {
-
-	public static final Integer PRE_PROVA = 0;
-	public static final Integer MOMENTO_LARGADA = 1;
-	public static final Integer PISTA = 2;
-	public static final Integer POS_PROVA = 3;
-	
+public class BoletimProva implements FaseBoletim, Boletim {
 	public String cboNumero;
 	public ListaPassagens passagens;
 	public Long minutoPartidaPrevisto;
 	public Long minutoPartidaEfetivo;
-	
-	private Integer fase;
-	
+
+	private FaseProva faseProva;
 	
 	public BoletimProva(String cboNumero, Long minutoPartidaPrevisto, ListaPassagens passagens) {
 		super();
 		this.cboNumero = cboNumero;
 		this.passagens = passagens;
 		this.minutoPartidaEfetivo = this.minutoPartidaPrevisto = minutoPartidaPrevisto;
-		this.fase = BoletimProva.PRE_PROVA;
+		this.faseProva = PreProva.instance();
 	}
 	
 
@@ -48,47 +45,46 @@ public class BoletimProva {
 	}
 	
 	public void registrar(Integer prismaID, Duration tempo) throws AtividadeNaoPermitidaException {
-		if(this.fase != BoletimProva.PISTA)
-			throw new AtividadeNaoPermitidaException("Não pode registrar prisma");
-		this.passagens.registrarPassagem(prismaID, tempo);
-		
+		faseProva.registrar(this, prismaID, tempo);
 	}
 
 	public void registrarAtrasoPartida(Long minutoPartidaEfetivo) throws AtividadeNaoPermitidaException {
-		if(this.fase == BoletimProva.PRE_PROVA)
-			throw new AtividadeNaoPermitidaException("Não pode calcular minutos de atraso");
-		this.minutoPartidaEfetivo = minutoPartidaEfetivo;
+		faseProva.registrarAtrasoPartida(this, minutoPartidaEfetivo);
 	}
 	
 	public Long getMinutosAtraso() throws AtividadeNaoPermitidaException {
-		if(this.fase > BoletimProva.PRE_PROVA)
-			return minutoPartidaEfetivo - minutoPartidaPrevisto;
-		throw new AtividadeNaoPermitidaException("Não pode calcular minutos de atraso");
+		return faseProva.getMinutosAtraso(this);
 	}	
 	
 	public void apresentarPraLargada() throws AtividadeNaoPermitidaException {
-		if(this.fase == BoletimProva.PRE_PROVA)
-			this.fase++;
-		else if(this.fase != BoletimProva.MOMENTO_LARGADA)
-			throw new AtividadeNaoPermitidaException("Fase não permite se apresentar pra largada.");
+		faseProva.apresentarPraLargada(this);
 	}
 	
 	public void registrarLargada() throws AtividadeNaoPermitidaException {
-		if(this.fase == BoletimProva.MOMENTO_LARGADA)
-			this.fase++;
-		else if(this.fase != BoletimProva.PISTA)
-			throw new AtividadeNaoPermitidaException("Fase não permite largar.");
+		faseProva.registrarLargada(this);
 	}
 
 	public void registrarChegada(Duration tempo) throws AtividadeNaoPermitidaException {
-		if(this.fase == BoletimProva.PISTA) {
-			this.fase++;
-			this.passagens.registrarPassagem(Prisma.CHEGADA, tempo);
-		}	
-		else if(this.fase != BoletimProva.PISTA)
-			throw new AtividadeNaoPermitidaException("Fase não permite registro de chegada.");
-	}	
-	
-	
+		faseProva.registrarChegada(this, tempo);
+	}
 
+	public void registrarPassagem(Integer prismaID, Duration tempo) {
+		this.passagens.registrarPassagem(prismaID, tempo);
+	}
+
+	public void setFase(FaseProva novaFase) {
+		this.faseProva = novaFase;
+	}
+
+	public void setMinutoPartidaEfetivo(Long tempo) {
+		this.minutoPartidaEfetivo = tempo;
+	}
+
+	public Long getTempoProvaEstimado() {
+		return minutoPartidaPrevisto;
+	}
+
+	public Long getTempoProvaEfetivo() {
+		return minutoPartidaEfetivo;
+	}
 }

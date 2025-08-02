@@ -5,7 +5,7 @@ import java.time.Duration;
 import br.ifba.edu.aval.exception.AtividadeNaoPermitidaException;
 import br.ifba.edu.aval.exception.DNFException;
 import br.ifba.edu.aval.model.Apurador;
-import br.ifba.edu.aval.model.BoletimProva;
+import br.ifba.edu.aval3.state.Boletim;
 
 public class AppAvaliacao3 extends AppAvaliacaoBase{
 	
@@ -79,7 +79,7 @@ public class AppAvaliacao3 extends AppAvaliacaoBase{
 	}
 	
 	
-	public void apurarBoletimProva(BoletimProva boletimProva) {
+	public void apurarBoletimProva(Boletim boletimProva) {
 		System.out.println("*Apurando Atleta (" + boletimProva.cboNumero() + ") ********");
 		try {
 			System.out.println(apurador.apurar(boletimProva));
@@ -87,7 +87,7 @@ public class AppAvaliacao3 extends AppAvaliacaoBase{
 			System.err.println(boletimProva.cboNumero() + " não concluiu - " + e.getMessage());
 		} catch (AtividadeNaoPermitidaException e) {
 			System.err.println("Atividade não permitida na corrida do " + boletimProva.cboNumero() + ". Não é permitido apurar: " + e.getMessage());
-		}			
+		}
 	}
 	
 	

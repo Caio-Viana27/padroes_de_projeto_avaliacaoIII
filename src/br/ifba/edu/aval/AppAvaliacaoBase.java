@@ -3,7 +3,6 @@ package br.ifba.edu.aval;
 import java.time.Duration;
 
 import br.ifba.edu.aval.exception.AtividadeNaoPermitidaException;
-import br.ifba.edu.aval.model.BoletimProva;
 import br.ifba.edu.aval.model.Dificuldade;
 import br.ifba.edu.aval.model.Idade;
 import br.ifba.edu.aval.model.Mapa;
@@ -14,14 +13,15 @@ import br.ifba.edu.aval1.builder.MapaBuilder;
 import br.ifba.edu.aval1.builder.OrientacaoDirector;
 import br.ifba.edu.aval1.builder.SinaleticaBuilder;
 import br.ifba.edu.aval1.prototype.BoletimProvaFactory;
+import br.ifba.edu.aval3.state.Boletim;
 
 public abstract class AppAvaliacaoBase {
 	
-	protected BoletimProva atleta1; 
-	protected BoletimProva atleta2;
-	protected BoletimProva atleta3;
-	protected BoletimProva atleta4;
-	protected BoletimProva atleta5;
+	protected Boletim atleta1; 
+	protected Boletim atleta2;
+	protected Boletim atleta3;
+	protected Boletim atleta4;
+	protected Boletim atleta5;
 	
 	protected MapaBuilder mapaBuilder;
 	protected SinaleticaBuilder sinaleticaBuilder;	
@@ -113,8 +113,5 @@ public abstract class AppAvaliacaoBase {
 		this.atleta5.registrar(33, Duration.ofSeconds(155));
 		this.atleta5.registrar(34, Duration.ofSeconds(160));
 		this.atleta5.registrarChegada(Duration.ofSeconds(175));
-	}	
-	
-	
-
+	}
 }

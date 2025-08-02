@@ -5,6 +5,7 @@ import java.util.List;
 
 import br.ifba.edu.aval.exception.AtividadeNaoPermitidaException;
 import br.ifba.edu.aval.exception.DNFException;
+import br.ifba.edu.aval3.state.Boletim;
 
 public class Apurador {
 	
@@ -14,7 +15,7 @@ public class Apurador {
 		this.tempoMaximo = tempoMaximoProva;
 	}
 	
-	public Duration apurar(BoletimProva boletim) throws DNFException, AtividadeNaoPermitidaException {
+	public Duration apurar(Boletim boletim) throws DNFException, AtividadeNaoPermitidaException {
 		Duration tempoProva = Duration.ZERO;
     	List<Integer> ordemPrismas = boletim.getOrdemPrismas();
 		
