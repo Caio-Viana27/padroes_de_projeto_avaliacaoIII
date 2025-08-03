@@ -28,7 +28,6 @@ public class BoletimProva implements FaseBoletim, Boletim {
 		this.categoria = categoria;
 		this.faseProva = PreProva.instance();
 	}
-	
 
 	public List<Integer> getOrdemPrismas() {
 		return this.passagens.getOrdemPassagem();

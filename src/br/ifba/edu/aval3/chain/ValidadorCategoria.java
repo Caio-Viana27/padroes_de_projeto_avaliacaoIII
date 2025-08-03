@@ -20,6 +20,6 @@ public class ValidadorCategoria implements Validador {
     @Override
     public boolean aplicavel(Boletim boletim) {
         Categoria cat = boletim.getCategoria();
-        return cat.sexo() == sexo && cat.dificuldade() == dificuldade && cat.idade() == idade;
+        return (cat.sexo() == sexo && cat.dificuldade() == dificuldade && cat.idade() == idade);
     }
 }

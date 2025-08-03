@@ -26,28 +26,24 @@ public class AppAvaliacao3 extends AppAvaliacaoBase{
 	private Apurador apurador;
 	
 	public AppAvaliacao3() {
-
 		this.apurador = new Apurador(Duration.ofMinutes(120), this.construirChain());
-
 	}
 
 	private RegraApuracao construirChain(){
-		Validador validadorCategoria = new ValidadorCategoria(Sexo.H, Dificuldade.N, Idade.ADULTO);
+		Validador categoria_H_N_ADULTO = new ValidadorCategoria(Sexo.H, Dificuldade.N, Idade.ADULTO);
+		Validador categoria_D_N_INFALTIL = new ValidadorCategoria(Sexo.D, Dificuldade.N, Idade.INFANTIL);
 
 		List<Dificuldade> dificuldades = new ArrayList<>();
-		dificuldades.add(Dificuldade.N);
+		dificuldades.add(Dificuldade.A);
 		dificuldades.add(Dificuldade.E);
 		Validador validadorDificuldade = new ValidadorDificuldade(dificuldades);
 
-		return new RegraTempoDeProva(
-			new RegraTempoMaximoDeProva(
-				new RegraOrdemDosPrismas(
-					new RegraRegistrarTodosPrismas(
-						new RegraPenalizacaoAtraso(null, validadorCategoria),
-						null),
-					null)
-				,validadorDificuldade, Duration.ofMinutes(120))
-			,null);
+		RegraApuracao regra5 = new RegraPenalizacaoAtraso(null, categoria_H_N_ADULTO);
+		RegraApuracao regra4 = new RegraRegistrarTodosPrismas(regra5, categoria_H_N_ADULTO);
+		RegraApuracao regra3 = new RegraOrdemDosPrismas(regra4, categoria_H_N_ADULTO);
+		RegraApuracao regra2 = new RegraTempoMaximoDeProva(regra3, validadorDificuldade, Duration.ofMinutes(120));
+
+		return new RegraTempoDeProva(regra2, null);
 	}
 	
 	public void aval() {

@@ -160,3 +160,45 @@ com.intellij.openapi.diagnostic.RuntimeExceptionWithAttachments: java.lang.Throw
 Caused by: java.lang.Throwable
 	... 140 more
 2025-08-02 17:11:49,484 [19007158]   WARN - #c.i.u.a.JBAnimator - Animator is already disposed
+2025-08-02 22:47:48,895 [39166569]   WARN - #c.i.o.v.i.LineStatusTrackerManager - Tracker is being held on dispose by EditorImpl[LightVirtualFile: /Dummy.txt]; file: /Dummy.txt
+2025-08-02 22:47:48,895 [39166569]   WARN - #c.i.o.v.i.LineStatusTrackerManager - Tracker is being held on dispose by EditorImpl[file:///home/caioviana/Projects/padroes_de_projeto_avaliacaoIII/src/br/ifba/edu/aval3/state/MomentoLargada.java]; file: /home/caioviana/Projects/padroes_de_projeto_avaliacaoIII/src/br/ifba/edu/aval3/state/MomentoLargada.java
+[0.209s][warning][cds] Archived non-system classes are disabled because the java.system.class.loader property is specified (value = "com.intellij.util.lang.PathClassLoader"). To use archived non-system classes, this property must not be set
+2025-08-03 12:18:08,759 [  13076]   WARN - #c.i.o.e.c.i.EditorColorsManagerImpl - Skipping '_@user_One Dark Italic' because its parent scheme 'One Dark Italic' is missing.
+2025-08-03 12:18:08,759 [  13076]   WARN - #c.i.o.e.c.i.EditorColorsManagerImpl - Skipping '_@user_One Dark Vivid Italic' because its parent scheme 'One Dark Vivid Italic' is missing.
+2025-08-03 12:18:08,972 [  13289]   WARN - #c.i.c.ComponentStoreImpl - Scheme file "CSS.xml" is not loaded because defines duplicated name "CSS"
+2025-08-03 12:18:09,335 [  13652]   WARN - #c.i.i.s.p.i.BundledSharedIndexProvider - Bundled shared index is not found at: /snap/intellij-idea-community/623/jdk-shared-indexes
+2025-08-03 12:18:17,781 [  22098]   WARN - #c.i.w.i.i.WorkspaceModelMessageDeliveryListener - Long WSM event processing. Topic=WorkspaceModelChangeListener, offender=class com.intellij.jarRepository.RepositoryLibraryChangeListener, message=changed, time=271ms
+2025-08-03 12:18:21,339 [  25656]   WARN - #c.i.o.f.i.EditorCompositeModelManager - Cannot use saved provider list (savedProviders={split-provider[text-editor;markdown-preview-editor]=[Element: <state/>]}, resolvedProvider=[])
+2025-08-03 12:18:23,930 [  28247]   WARN - #c.i.o.a.i.ActionUpdater - 320 ms to call on EDT CWMUserCirclesGroup#presentation@MainToolbar (com.intellij.cwm.plugin.common.toolbar.CWMUserCirclesGroup). Revise AnAction.getActionUpdateThread property [Plugin: com.jetbrains.codeWithMe]
+com.intellij.diagnostic.PluginException: 320 ms to call on EDT CWMUserCirclesGroup#presentation@MainToolbar (com.intellij.cwm.plugin.common.toolbar.CWMUserCirclesGroup). Revise AnAction.getActionUpdateThread property [Plugin: com.jetbrains.codeWithMe]
+	at com.intellij.diagnostic.PluginProblemReporterImpl.createPluginExceptionByClass(PluginProblemReporterImpl.java:23)
+	at com.intellij.diagnostic.PluginException.createByClass(PluginException.java:90)
+	at com.intellij.openapi.actionSystem.impl.ActionUpdaterKt.reportSlowEdtOperation(ActionUpdater.kt:703)
+	at com.intellij.openapi.actionSystem.impl.ActionUpdaterKt.access$reportSlowEdtOperation(ActionUpdater.kt:1)
+	at com.intellij.openapi.actionSystem.impl.ActionUpdater.computeOnEdt(ActionUpdater.kt:205)
+	at com.intellij.openapi.actionSystem.impl.ActionUpdater.access$computeOnEdt(ActionUpdater.kt:78)
+	at com.intellij.openapi.actionSystem.impl.ActionUpdater$computeOnEdt$1.invokeSuspend(ActionUpdater.kt)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:104)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:111)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:99)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:608)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:873)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:763)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:750)
+2025-08-03 12:18:26,982 [  31299]   WARN - #c.i.u.j.JBCefAppArmorUtils - Unprivileged user namespaces check failed: unshare: write failed /proc/self/uid_map: Operation not permitted
+
+2025-08-03 12:18:27,968 [  32285]   WARN - #c.i.o.a.i.ActionUpdater - 5893 ms total to grab EDT 5 times to expand ToolWindowHeader$2#expandGroup@ToolwindowTitle (com.intellij.toolWindow.ToolWindowHeader$2). Use `ActionUpdateThread.BGT`.
+2025-08-03 12:18:28,040 [  32357]   WARN - #c.i.s.c.i.StationSocketConnectionLoop - Discovery connection failed with NoSuchFileException (/run/user/1000/jb.station.sock)
+2025-08-03 12:18:32,815 [  37132]   WARN - #c.i.o.a.i.ActionUpdater - 3169 ms total to grab EDT 2 times to expand DefaultActionGroup#expandGroup@ContextToolbar (DefaultActionGroup). Use `ActionUpdateThread.BGT`.
+2025-08-03 12:18:32,815 [  37132]   WARN - #c.i.o.a.i.ActionUpdater - 3171 ms total to grab EDT 2 times to expand DefaultActionGroup#expandGroup@ContextToolbar (DefaultActionGroup). Use `ActionUpdateThread.BGT`.
+2025-08-03 12:18:35,570 [  39887]   WARN - #c.i.o.a.i.ActionUpdater - 2544 ms to call on BGT ExecutorRegistryImpl$ExecutorAction#presentation@NewUiRunToolbar (com.intellij.execution.ExecutorRegistryImpl$ExecutorAction(id=Run))
+2025-08-03 12:18:35,570 [  39887]   WARN - #c.i.o.a.i.ActionUpdater - 2505 ms to call on BGT ExecutorRegistryImpl$ExecutorAction#presentation@NewUiRunToolbar (com.intellij.execution.ExecutorRegistryImpl$ExecutorAction(id=Debug))
+2025-08-03 12:38:10,219 [1214536]   WARN - #o.j.k.i.s.r.KotlinCompilerReferenceIndexStorage - kotlin-data-container is not found
+2025-08-03 12:42:25,420 [1469737]   WARN - #o.j.k.i.s.r.KotlinCompilerReferenceIndexStorage - kotlin-data-container is not found
+2025-08-03 12:53:41,254 [2145571]   WARN - #o.j.k.i.s.r.KotlinCompilerReferenceIndexStorage - kotlin-data-container is not found
+2025-08-03 12:59:36,592 [2500909]   WARN - #o.j.k.i.s.r.KotlinCompilerReferenceIndexStorage - kotlin-data-container is not found
+2025-08-03 13:01:20,914 [2605231]   WARN - #o.j.k.i.s.r.KotlinCompilerReferenceIndexStorage - kotlin-data-container is not found
+2025-08-03 13:04:14,533 [2778850]   WARN - #o.j.k.i.s.r.KotlinCompilerReferenceIndexStorage - kotlin-data-container is not found
+2025-08-03 13:09:57,577 [3121894]   WARN - #o.j.k.i.s.r.KotlinCompilerReferenceIndexStorage - kotlin-data-container is not found
+2025-08-03 13:18:13,440 [3617757]   WARN - #o.j.k.i.s.r.KotlinCompilerReferenceIndexStorage - kotlin-data-container is not found
