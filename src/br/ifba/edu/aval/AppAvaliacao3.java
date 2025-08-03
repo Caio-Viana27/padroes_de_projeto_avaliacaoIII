@@ -31,7 +31,7 @@ public class AppAvaliacao3 extends AppAvaliacaoBase{
 
 	private RegraApuracao construirChain(){
 		Validador categoria_H_N_ADULTO = new ValidadorCategoria(Sexo.H, Dificuldade.N, Idade.ADULTO);
-		Validador categoria_D_N_INFALTIL = new ValidadorCategoria(Sexo.D, Dificuldade.N, Idade.INFANTIL);
+		Validador categoria_D_N_INFANTIL = new ValidadorCategoria(Sexo.D, Dificuldade.N, Idade.INFANTIL);
 
 		List<Dificuldade> dificuldades = new ArrayList<>();
 		dificuldades.add(Dificuldade.A);
@@ -107,9 +107,15 @@ public class AppAvaliacao3 extends AppAvaliacaoBase{
 		}
 		System.out.println("******************************************");
 		
+		System.out.println("**Corrida do Atleta6**");
+		try {
+			this.runAtleta6Aval3();
+			this.apurarBoletimProva(this.atleta6);
+		} catch (AtividadeNaoPermitidaException e) {
+			System.err.println("Atividade não permitida na corrida do " + atleta6.cboNumero() + ": " + e.getMessage());
+		}
 	}
-	
-	
+
 	public void apurarBoletimProva(Boletim boletimProva) {
 		System.out.println("*Apurando Atleta (" + boletimProva.cboNumero() + ") ********");
 		try {

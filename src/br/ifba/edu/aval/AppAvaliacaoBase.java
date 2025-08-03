@@ -22,6 +22,8 @@ public abstract class AppAvaliacaoBase {
 	protected Boletim atleta3;
 	protected Boletim atleta4;
 	protected Boletim atleta5;
+
+	protected Boletim atleta6;
 	
 	protected MapaBuilder mapaBuilder;
 	protected SinaleticaBuilder sinaleticaBuilder;	
@@ -113,5 +115,25 @@ public abstract class AppAvaliacaoBase {
 		this.atleta5.registrar(33, Duration.ofSeconds(155));
 		this.atleta5.registrar(34, Duration.ofSeconds(160));
 		this.atleta5.registrarChegada(Duration.ofSeconds(175));
+	}
+
+	public void runAtleta6Aval3() throws AtividadeNaoPermitidaException {
+		this.atleta6 = BoletimProvaFactory.instance().getBoletim("16000", Sexo.D, Idade.INFANTIL, Dificuldade.N, 14L);
+		//Preprova
+		//this.atleta6.getMinutosAtraso();
+		//this.atleta6.registrarAtrasoPartida(14L);
+		//this.atleta6.registrar(32, Duration.ofSeconds(108));
+		//this.atleta6.registrarChegada(Duration.ofSeconds(175));
+		//MomentoLargada
+		this.atleta6.apresentarPraLargada();
+		//this.atleta6.registrarChegada(Duration.ofSeconds(175));
+		//Pista
+		this.atleta6.registrarLargada();
+		//this.atleta6.apresentarPraLargada();
+		//PosProva
+		this.atleta6.registrarChegada(Duration.ofSeconds(175));
+		//this.atleta6.registrar(32, Duration.ofSeconds(108));
+		//this.atleta6.apresentarPraLargada();
+		//this.atleta6.registrarLargada();
 	}
 }
