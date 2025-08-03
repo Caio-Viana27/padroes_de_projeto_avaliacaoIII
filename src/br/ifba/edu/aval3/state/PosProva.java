@@ -16,7 +16,7 @@ public class PosProva extends FaseProva {
     }
 
     public static PosProva instance() {
-        if (instance != null)
+        if (instance == null)
             instance = new PosProva();
 
         return instance;

@@ -1,11 +1,24 @@
 package br.ifba.edu.aval;
 
 import java.time.Duration;
+import java.util.ArrayList;
+import java.util.List;
 
 import br.ifba.edu.aval.exception.AtividadeNaoPermitidaException;
 import br.ifba.edu.aval.exception.DNFException;
 import br.ifba.edu.aval.model.Apurador;
+import br.ifba.edu.aval.model.Dificuldade;
+import br.ifba.edu.aval.model.Idade;
+import br.ifba.edu.aval.model.Sexo;
 import br.ifba.edu.aval3.chain.RegraApuracao;
+import br.ifba.edu.aval3.chain.RegraOrdemDosPrismas;
+import br.ifba.edu.aval3.chain.RegraPenalizacaoAtraso;
+import br.ifba.edu.aval3.chain.RegraRegistrarTodosPrismas;
+import br.ifba.edu.aval3.chain.RegraTempoDeProva;
+import br.ifba.edu.aval3.chain.RegraTempoMaximoDeProva;
+import br.ifba.edu.aval3.chain.Validador;
+import br.ifba.edu.aval3.chain.ValidadorCategoria;
+import br.ifba.edu.aval3.chain.ValidadorDificuldade;
 import br.ifba.edu.aval3.state.Boletim;
 
 public class AppAvaliacao3 extends AppAvaliacaoBase{
@@ -13,7 +26,28 @@ public class AppAvaliacao3 extends AppAvaliacaoBase{
 	private Apurador apurador;
 	
 	public AppAvaliacao3() {
-		this.apurador = new Apurador(Duration.ofMinutes(120), null);
+
+		this.apurador = new Apurador(Duration.ofMinutes(120), this.construirChain());
+
+	}
+
+	private RegraApuracao construirChain(){
+		Validador validadorCategoria = new ValidadorCategoria(Sexo.H, Dificuldade.N, Idade.ADULTO);
+
+		List<Dificuldade> dificuldades = new ArrayList<>();
+		dificuldades.add(Dificuldade.N);
+		dificuldades.add(Dificuldade.E);
+		Validador validadorDificuldade = new ValidadorDificuldade(dificuldades);
+
+		return new RegraTempoDeProva(
+			new RegraTempoMaximoDeProva(
+				new RegraOrdemDosPrismas(
+					new RegraRegistrarTodosPrismas(
+						new RegraPenalizacaoAtraso(null, validadorCategoria),
+						null),
+					null)
+				,validadorDificuldade, Duration.ofMinutes(120))
+			,null);
 	}
 	
 	public void aval() {
@@ -84,6 +118,7 @@ public class AppAvaliacao3 extends AppAvaliacaoBase{
 		System.out.println("*Apurando Atleta (" + boletimProva.cboNumero() + ") ********");
 		try {
 			System.out.println(apurador.apurar(boletimProva));
+			System.out.println("segundos: " + apurador.apurar(boletimProva).toSeconds());
 		} catch (DNFException e) {
 			System.err.println(boletimProva.cboNumero() + " não concluiu - " + e.getMessage());
 		} catch (AtividadeNaoPermitidaException e) {
@@ -91,10 +126,7 @@ public class AppAvaliacao3 extends AppAvaliacaoBase{
 		}
 	}
 	
-	
-	
 	public static void main(String[] args) {
 		new AppAvaliacao3().aval();
 	}
-
 }

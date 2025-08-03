@@ -9,8 +9,8 @@ import java.util.List;
 
 public class RegraRegistrarTodosPrismas extends RegraApuracao {
 
-    public RegraRegistrarTodosPrismas(Validador validador) {
-        super(validador);
+    public RegraRegistrarTodosPrismas(RegraApuracao proximaRegra, Validador validador) {
+        super(proximaRegra, validador);
     }
 
     protected void aplicarRegra(Boletim boletim) throws DNFException {

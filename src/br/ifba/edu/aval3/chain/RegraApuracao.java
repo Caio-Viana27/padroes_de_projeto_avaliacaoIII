@@ -10,7 +10,8 @@ public abstract class RegraApuracao {
     protected Validador validador;
     protected RegraApuracao proximaRegra;
 
-    public RegraApuracao(Validador validador) {
+    public RegraApuracao(RegraApuracao proximaRegra, Validador validador) {
+        this.proximaRegra = proximaRegra;
         this.validador = validador;
     }
 

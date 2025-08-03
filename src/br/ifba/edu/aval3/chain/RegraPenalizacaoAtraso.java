@@ -8,8 +8,8 @@ import java.time.Duration;
 
 public class RegraPenalizacaoAtraso extends RegraApuracao {
 
-    public RegraPenalizacaoAtraso(Validador validador) {
-        super(validador);
+    public RegraPenalizacaoAtraso(RegraApuracao proximaRegra, Validador validador) {
+        super(proximaRegra, validador);
     }
 
     protected void aplicarRegra(Boletim boletim) throws DNFException, AtividadeNaoPermitidaException {

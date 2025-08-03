@@ -51,6 +51,10 @@ public class BoletimProva implements FaseBoletim, Boletim {
 		return this.passagens.getTempo(prismaID);
 	}
 
+	public void setTempoProva(Duration tempoProva){
+		this.TempoDeProvaPosApuracao = tempoProva;
+	}
+
 	public Duration getTempoDeProvaPosApuracao() {
 		return TempoDeProvaPosApuracao;
 	}

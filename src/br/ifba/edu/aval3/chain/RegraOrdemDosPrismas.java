@@ -8,8 +8,8 @@ import java.util.List;
 
 public class RegraOrdemDosPrismas extends RegraApuracao {
 
-    public RegraOrdemDosPrismas(Validador validador) {
-        super(validador);
+    public RegraOrdemDosPrismas(RegraApuracao proximaRegra, Validador validador) {
+        super(proximaRegra, validador);
     }
 
     protected void aplicarRegra(Boletim boletim) throws DNFException {

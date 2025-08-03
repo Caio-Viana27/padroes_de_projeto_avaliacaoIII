@@ -16,7 +16,7 @@ public class MomentoLargada extends FaseProva {
     }
 
     public static MomentoLargada instance() {
-        if (instance != null)
+        if (instance == null)
             instance = new MomentoLargada();
 
         return instance;

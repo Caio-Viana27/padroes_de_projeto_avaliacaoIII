@@ -23,7 +23,7 @@ public class PreProva extends FaseProva {
     }
 
     public static PreProva instance() {
-        if (instance != null)
+        if (instance == null)
             instance = new PreProva();
 
         return instance;

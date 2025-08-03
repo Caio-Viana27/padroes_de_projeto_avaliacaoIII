@@ -11,6 +11,7 @@ public interface Boletim {
      Categoria getCategoria();
      String cboNumero();
      Duration getTempo(Integer prismaID);
+     void setTempoProva(Duration tempoProva);
      Duration getTempoDeProvaPosApuracao();
      void registrar(Integer prismaID, Duration tempo) throws AtividadeNaoPermitidaException;
      void registrarAtrasoPartida(Long minutoPartidaEfetivo) throws AtividadeNaoPermitidaException;

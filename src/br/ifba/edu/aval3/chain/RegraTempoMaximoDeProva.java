@@ -9,8 +9,8 @@ import java.time.Duration;
 public class RegraTempoMaximoDeProva extends RegraApuracao {
     private Duration tempoMaximo;
 
-    public RegraTempoMaximoDeProva(Validador validador, Duration tempoMaximo) {
-        super(validador);
+    public RegraTempoMaximoDeProva(RegraApuracao proximaRegra, Validador validador, Duration tempoMaximo) {
+        super(proximaRegra, validador);
         this.tempoMaximo = tempoMaximo;
     }
 

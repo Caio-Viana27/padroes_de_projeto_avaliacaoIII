@@ -25,7 +25,7 @@ public class Pista extends FaseProva {
     }
 
     public static Pista instance() {
-        if (instance != null)
+        if (instance == null)
             instance = new Pista();
 
         return instance;

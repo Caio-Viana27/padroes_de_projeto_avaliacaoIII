@@ -8,8 +8,8 @@ import java.time.Duration;
 
 public class RegraTempoDeProva extends RegraApuracao {
 
-    public RegraTempoDeProva(Validador validador) {
-        super(validador);
+    public RegraTempoDeProva(RegraApuracao proximaRegra, Validador validador) {
+        super(proximaRegra, validador);
     }
 
     protected void aplicarRegra(Boletim boletim) throws DNFException {
@@ -18,5 +18,7 @@ public class RegraTempoDeProva extends RegraApuracao {
 
         if (tempoProva == null)
             throw new DNFException("Atleta não registrou chegada");
+        
+        boletim.setTempoProva(tempoProva);
     }
 }

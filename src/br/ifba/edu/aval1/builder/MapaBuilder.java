@@ -94,12 +94,8 @@ public class MapaBuilder implements OrientacaoBuilder{
 		if(this.chegada == null)
 			this.chegada = largada;
 		
-		return new Mapa(new Categoria(this.sexo, this.dificuldade, this.idade), 
+		return new Mapa(new Categoria(this.sexo, this.idade, this.dificuldade), 
 						this.escala, this.ecn, largada, this.partida,
 						this.prismas, this.chegada);
 	}
-
-
-	
-
 }
