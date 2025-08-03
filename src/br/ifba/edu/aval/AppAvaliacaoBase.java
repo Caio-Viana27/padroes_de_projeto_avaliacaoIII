@@ -13,7 +13,7 @@ import br.ifba.edu.aval1.builder.MapaBuilder;
 import br.ifba.edu.aval1.builder.OrientacaoDirector;
 import br.ifba.edu.aval1.builder.SinaleticaBuilder;
 import br.ifba.edu.aval1.prototype.BoletimProvaFactory;
-import br.ifba.edu.aval3.state.Boletim;
+import br.ifba.edu.aval.model.Boletim;
 
 public abstract class AppAvaliacaoBase {
 	

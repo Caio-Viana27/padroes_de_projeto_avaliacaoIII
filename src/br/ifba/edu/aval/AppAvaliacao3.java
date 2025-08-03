@@ -19,7 +19,7 @@ import br.ifba.edu.aval3.chain.RegraTempoMaximoDeProva;
 import br.ifba.edu.aval3.chain.Validador;
 import br.ifba.edu.aval3.chain.ValidadorCategoria;
 import br.ifba.edu.aval3.chain.ValidadorDificuldade;
-import br.ifba.edu.aval3.state.Boletim;
+import br.ifba.edu.aval.model.Boletim;
 
 public class AppAvaliacao3 extends AppAvaliacaoBase{
 	

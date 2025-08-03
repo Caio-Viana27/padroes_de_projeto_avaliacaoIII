@@ -2,7 +2,7 @@ package br.ifba.edu.aval3.chain;
 
 import br.ifba.edu.aval.exception.DNFException;
 import br.ifba.edu.aval.model.Prisma;
-import br.ifba.edu.aval3.state.Boletim;
+import br.ifba.edu.aval.model.Boletim;
 
 import java.time.Duration;
 import java.util.List;

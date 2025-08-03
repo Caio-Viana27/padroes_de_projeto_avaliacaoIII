@@ -2,11 +2,8 @@ package br.ifba.edu.aval3.chain;
 
 import java.util.List;
 
-import br.ifba.edu.aval.model.Categoria;
 import br.ifba.edu.aval.model.Dificuldade;
-import br.ifba.edu.aval.model.Idade;
-import br.ifba.edu.aval.model.Sexo;
-import br.ifba.edu.aval3.state.Boletim;
+import br.ifba.edu.aval.model.Boletim;
 
 public class ValidadorDificuldade implements Validador {
     private List<Dificuldade> dificuldades;

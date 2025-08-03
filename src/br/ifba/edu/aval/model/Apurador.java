@@ -4,7 +4,6 @@ import java.time.Duration;
 import br.ifba.edu.aval.exception.AtividadeNaoPermitidaException;
 import br.ifba.edu.aval.exception.DNFException;
 import br.ifba.edu.aval3.chain.RegraApuracao;
-import br.ifba.edu.aval3.state.Boletim;
 
 public class Apurador {
 

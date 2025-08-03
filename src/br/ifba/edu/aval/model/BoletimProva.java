@@ -5,7 +5,6 @@ import java.util.List;
 
 import br.ifba.edu.aval.exception.AtividadeNaoPermitidaException;
 import br.ifba.edu.aval1.prototype.ListaPassagens;
-import br.ifba.edu.aval3.state.Boletim;
 import br.ifba.edu.aval3.state.FaseBoletim;
 import br.ifba.edu.aval3.state.FaseProva;
 import br.ifba.edu.aval3.state.PreProva;

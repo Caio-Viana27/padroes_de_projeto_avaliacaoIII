@@ -4,7 +4,7 @@ import br.ifba.edu.aval.model.Categoria;
 import br.ifba.edu.aval.model.Dificuldade;
 import br.ifba.edu.aval.model.Idade;
 import br.ifba.edu.aval.model.Sexo;
-import br.ifba.edu.aval3.state.Boletim;
+import br.ifba.edu.aval.model.Boletim;
 
 public class ValidadorCategoria implements Validador {
     private Sexo sexo;

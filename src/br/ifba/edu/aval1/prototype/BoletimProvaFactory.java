@@ -4,7 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import br.ifba.edu.aval.model.*;
-import br.ifba.edu.aval3.state.Boletim;
+import br.ifba.edu.aval.model.Boletim;
 
 
 //Não é um FM mas sim um Prototype Manager

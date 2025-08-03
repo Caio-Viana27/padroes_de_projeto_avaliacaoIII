@@ -1,7 +1,6 @@
-package br.ifba.edu.aval3.state;
+package br.ifba.edu.aval.model;
 
 import br.ifba.edu.aval.exception.AtividadeNaoPermitidaException;
-import br.ifba.edu.aval.model.Categoria;
 
 import java.time.Duration;
 import java.util.List;
